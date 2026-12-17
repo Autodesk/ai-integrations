@@ -1,0 +1,247 @@
+{
+  "manifest_version": "0.2",
+  "name": "Autodesk Inventor",
+  "display_name": "Autodesk Inventor",
+  "version": "1.0.0",
+  "description": "Query and edit a running Autodesk Inventor session. Includes tools where Claude writes and runs Python and iLogic code on your computer.",
+  "long_description": "The Inventor MCP server connects Claude to a running Autodesk Inventor session, so Claude can query and edit documents, assemblies, parameters, iProperties, drawings, representations and iLogic.\n\n**Claude writes and runs code on your computer.** The tools execute_python_script, execute_ilogic_code and run_ilogic_rule run Python or iLogic code that the assistant writes, with your Windows user's permissions. Keep Claude's permission prompts on for these tools, don't approve them automatically, and read the code before you allow a run. Effects may not be undoable.\n\nThis server requires Autodesk Inventor. If you don't already have it, [download Inventor](https://www.autodesk.com/products/inventor/overview) to get started.\n\nRequirements:\n- Windows.\n- Autodesk Inventor Professional 2027.2 or later, installed and running. Inventor Read Only isn't supported.\n- Signed in to your Autodesk account in Inventor.\n- The Autodesk Assistant add-in loaded in Inventor.\n\nThis bundle is a thin bridge: it starts InvMcpStdio.exe from your Inventor installation, which relays to Inventor over local named pipes. It never starts Inventor.\n\n**Terms:** Your use of this connector is subject to the Autodesk [Terms of Use](https://www.autodesk.com/company/terms-of-use/en/general-terms).",
+  "author": {
+    "name": "Autodesk, Inc.",
+    "url": "https://www.autodesk.com/products/inventor/overview"
+  },
+  "homepage": "https://www.autodesk.com/products/inventor/overview",
+  "documentation": "https://help.autodesk.com/view/ADSKMCP/ENU/",
+  "support": "https://github.com/Autodesk/ai-integrations/issues",
+  "privacy_policies": [
+    "https://www.autodesk.com/company/legal-notices-trademarks/privacy-statement"
+  ],
+  "server": {
+    "type": "node",
+    "entry_point": "index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/index.js"
+      ],
+      "env": {
+        "INVENTOR_MCP_STDIO": "${user_config.proxy_path}"
+      }
+    }
+  },
+  "user_config": {
+    "proxy_path": {
+      "type": "file",
+      "title": "Inventor proxy path (optional)",
+      "description": "Full path to InvMcpStdio.exe. Leave empty to use the one in your Inventor 2027 installation.",
+      "required": false,
+      "sensitive": false
+    }
+  },
+  "tools": [
+    {
+      "name": "get_all_open_documents",
+      "description": "Lists the open documents."
+    },
+    {
+      "name": "get_document_info",
+      "description": "Returns information about the active document or a named one."
+    },
+    {
+      "name": "get_document_selections",
+      "description": "Returns the objects currently selected in the active document."
+    },
+    {
+      "name": "get_document_settings",
+      "description": "Returns a document's settings."
+    },
+    {
+      "name": "get_document_parameters",
+      "description": "Returns a document's parameters, or one parameter by name."
+    },
+    {
+      "name": "get_document_properties",
+      "description": "Returns iProperties from one or more documents."
+    },
+    {
+      "name": "get_document_property_sets",
+      "description": "Lists the iProperty sets in a document."
+    },
+    {
+      "name": "get_occurrence_properties",
+      "description": "Returns the instance properties of a component occurrence."
+    },
+    {
+      "name": "get_component_states",
+      "description": "Returns state information for component occurrences in an assembly."
+    },
+    {
+      "name": "get_referenced_components",
+      "description": "Returns the components a part document references."
+    },
+    {
+      "name": "get_representations",
+      "description": "Returns the representations of a part or assembly, such as design views and model states."
+    },
+    {
+      "name": "get_member_table",
+      "description": "Returns the rows of an iPart, iAssembly or model state factory table."
+    },
+    {
+      "name": "find_materials",
+      "description": "Finds the materials or appearances available in a document."
+    },
+    {
+      "name": "get_files",
+      "description": "Lists files in a folder, with paging and filtering."
+    },
+    {
+      "name": "get_file_information",
+      "description": "Returns size, dates and attributes of a file."
+    },
+    {
+      "name": "get_event_triggers",
+      "description": "Lists the iLogic event triggers, global or per document."
+    },
+    {
+      "name": "list_ilogic_rules_and_forms",
+      "description": "Lists iLogic rules and forms with their metadata."
+    },
+    {
+      "name": "read_ilogic_rule",
+      "description": "Returns the metadata and VB.NET source of an iLogic rule."
+    },
+    {
+      "name": "get_script_documentation",
+      "description": "Returns the Python and iLogic author guides and Inventor API symbol lookup."
+    },
+    {
+      "name": "open_file",
+      "description": "Opens an Inventor document, optionally for a model state or iMember."
+    },
+    {
+      "name": "save_document",
+      "description": "Saves the active or a named document."
+    },
+    {
+      "name": "update_document",
+      "description": "Updates out-of-date entities and recomputes."
+    },
+    {
+      "name": "close_documents",
+      "description": "Closes open documents."
+    },
+    {
+      "name": "find_document_objects",
+      "description": "Finds objects by type and name, and can optionally select, rename, suppress or hide them."
+    },
+    {
+      "name": "edit_document_settings",
+      "description": "Changes document settings."
+    },
+    {
+      "name": "set_view",
+      "description": "Sets the camera to a standard orthographic or isometric view."
+    },
+    {
+      "name": "get_project_info",
+      "description": "Returns project information, and can activate the project."
+    },
+    {
+      "name": "create_user_parameter",
+      "description": "Creates a user parameter."
+    },
+    {
+      "name": "edit_parameter",
+      "description": "Edits an existing parameter."
+    },
+    {
+      "name": "delete_parameters",
+      "description": "Deletes user parameters."
+    },
+    {
+      "name": "edit_properties",
+      "description": "Edits iProperties on documents or occurrences."
+    },
+    {
+      "name": "delete_properties",
+      "description": "Deletes properties from documents or occurrences."
+    },
+    {
+      "name": "place_component",
+      "description": "Places a part or subassembly into the active assembly."
+    },
+    {
+      "name": "set_component_state",
+      "description": "Changes the state of component occurrences, in batches."
+    },
+    {
+      "name": "edit_member_table",
+      "description": "Edits cells in a factory table and can set the default row."
+    },
+    {
+      "name": "edit_representation",
+      "description": "Creates, activates, deletes or renames representations."
+    },
+    {
+      "name": "export_document_as_pdf",
+      "description": "Writes documents to PDF files at the paths you give."
+    },
+    {
+      "name": "export_document_as_image",
+      "description": "Writes documents to BMP, JPEG, PNG, TIFF or GIF files at the paths you give."
+    },
+    {
+      "name": "execute_python_script",
+      "description": "Runs a Python script, inline or from a `.py` file, as a subprocess of Inventor using the `adsk.inventor` bindings."
+    },
+    {
+      "name": "execute_ilogic_code",
+      "description": "Runs VB.NET iLogic code once, as a temporary external rule. The code isn't saved."
+    },
+    {
+      "name": "run_ilogic_rule",
+      "description": "Runs an existing iLogic rule, internal or external, by name."
+    },
+    {
+      "name": "create_ilogic_rule",
+      "description": "Creates an internal rule in a document, or an external rule file."
+    },
+    {
+      "name": "edit_ilogic_rule",
+      "description": "Changes an existing rule's code, name or active state."
+    },
+    {
+      "name": "delete_ilogic_rule",
+      "description": "Deletes a rule."
+    },
+    {
+      "name": "edit_event_triggers",
+      "description": "Adds, removes or reorders the rules that run on document or application events."
+    },
+    {
+      "name": "manage_external_rule_directories",
+      "description": "Adds or removes a folder in iLogic's External Rule Directories list. The change is application-wide, persists across sessions and can't be undone with Undo."
+    }
+  ],
+  "tools_generated": false,
+  "compatibility": {
+    "platforms": [
+      "win32"
+    ],
+    "runtimes": {
+      "node": ">=16.0.0"
+    }
+  },
+  "keywords": [
+    "Autodesk Inventor",
+    "Inventor",
+    "Inventor MCP",
+    "CAD",
+    "iLogic",
+    "Design automation",
+    "Autodesk",
+    "Autodesk MCP",
+    "Autodesk Local MCP Server"
+  ],
+  "license": "MIT"
+}

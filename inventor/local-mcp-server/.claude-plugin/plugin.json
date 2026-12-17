@@ -1,0 +1,13 @@
+{
+  "name": "autodesk-inventor",
+  "version": "1.0.0",
+  "description": "Query and edit a running Autodesk Inventor session from Claude: documents, assemblies, parameters, iProperties, drawings and iLogic. Requires Autodesk Inventor Professional 2027.2 or later, installed, running and signed in (Windows only). Includes tools where Claude writes and runs Python and iLogic code on your computer.",
+  "author": {
+    "name": "Autodesk, Inc.",
+    "url": "https://www.autodesk.com"
+  },
+  "homepage": "https://www.autodesk.com/products/inventor/overview",
+  "repository": "https://github.com/Autodesk/ai-integrations",
+  "license": "MIT",
+  "keywords": ["autodesk", "inventor", "cad", "mcp", "ilogic", "python"]
+}
