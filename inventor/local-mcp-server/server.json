@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.autodesk.aps.api/inventor-local-mcp",
+  "title": "Autodesk Inventor",
+  "description": "Query and edit a running Autodesk Inventor 2027.2+ session. Includes Python and iLogic code tools.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.autodesk.com/products/inventor/overview",
+  "repository": {
+    "url": "https://github.com/Autodesk/ai-integrations",
+    "source": "github",
+    "subfolder": "inventor/local-mcp-server"
+  },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/Autodesk/ai-integrations/releases/download/inventor-v1.0.0/inventor_mcpb.mcpb",
+      "fileSha256": "6dbda3cc74cd66a95e4325e3ba39f72a65be7651a3eeaa7feadfec781093b193",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
