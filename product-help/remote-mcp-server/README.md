@@ -134,6 +134,24 @@ Add the server to `~/.codeium/windsurf/mcp_config.json`, then restart Windsurf:
 </details>
 
 <details>
+<summary><b>Agent Foundation (a13n)</b></summary>
+
+Autodesk Product Help is listed as a built-in remote MCP preset in [Agent Foundation (`a13n`)](https://a13n.dev/integrations/#autodesk-product-help). In **Harness UI**, save the following YAML configuration (no authentication required):
+
+```yaml
+schema_version: "2"
+kind: mcp_server
+id: mcp-autodesk-product-help
+name: Autodesk Product Help
+transport:
+  url: https://api.aps.autodesk.com/knowledge/public/v1/mcp
+```
+
+In **Service Console**, add `https://api.aps.autodesk.com/knowledge/public/v1/mcp` as a remote HTTP MCP server with no authentication.
+
+</details>
+
+<details>
 <summary><b>Other clients and SDKs</b></summary>
 
 For other clients, add a remote HTTP server that points to the endpoint URL. The configuration key names vary, so check your client's MCP documentation.
